@@ -1,0 +1,15 @@
+<h1>Do a new Task</h1>
+
+
+<div class="bg-light mt-4 mb-4 p-4" >
+<%= form_with model: @task do |f| %>
+  <%= f.label :title %>
+  <%= f.text_field :title, class: "form-control" %>
+  <%= f.label :details %>
+  <%= f.text_area :details, class: "form-control", rows: 3 %>
+  <%= f.submit class: "btn btn-primary mt-3" %>
+<% end %>
+</div>
+
+
+<a class="btn btn-secondary" href="/tasks">return list</a>

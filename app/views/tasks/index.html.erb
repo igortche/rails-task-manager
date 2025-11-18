@@ -1,0 +1,16 @@
+<h1>My tasks</h1>
+
+<a class="btn btn-primary w-100 mt-4" href="/tasks/new">add</a>
+
+<ul class="list-unstyled d-flex flex-column mt-3 gap-3 p-3 bg-light">
+  <% @tasks.each do |task| %>
+    <li class="p-3 d-flex gap-3 border align-items-center bg-white ">
+      <input type="checkbox" name="" id="" <%= task.completed ? 'checked' : '' %>>
+      <%= link_to(task_path(task)) do %>
+      <h3><%= task.title %></h3>
+      <% end %>
+      <p><%= task.details %></p>
+      <a class="btn btn-secondary" href="/tasks/<%= task.id %>/edit">edit</a>
+    </li>
+  <% end %>
+</ul>
